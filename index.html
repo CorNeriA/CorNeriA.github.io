@@ -55,9 +55,7 @@ section{margin-bottom:104px}
 .video .play::after{content:"";border-left:18px solid var(--hi);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .still{width:100%;border-radius:6px;border:1px solid var(--line);display:block}
-.ts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
-.ts a{font-size:12.5px;padding:5px 9px;border-radius:999px;background:var(--acbg);color:var(--ac)}
-.ts a:hover{background:rgba(79,209,197,.2)}
+.ytl{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--ac)}.ytl:hover{text-decoration:underline}
 ul.pts{margin:14px 0 0;padding-left:18px;font-size:15px}
 ul.pts li{margin:4px 0}
 .docs{margin-top:14px;font-size:13.5px;color:var(--mut)}
@@ -67,6 +65,17 @@ ul.pts li{margin:4px 0}
 .more{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:15px;font-weight:700;color:var(--hi);border-bottom:1px solid transparent}
 .more:hover{color:var(--ac);border-color:var(--ac)}
 .more::after{content:"→";transition:transform .2s}.more:hover::after{transform:translateX(4px)}
+.acts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}
+.acts .more{margin-top:0;background:none;border:0;border-bottom:1px solid transparent;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--hi);cursor:pointer}
+.acts .more[aria-expanded=true]{color:var(--ac)}
+.acts .more.toggle::after{content:"▾"}.acts .more.toggle[aria-expanded=true]::after{content:"▴";transform:none}
+.dpanel{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:14px}
+.dpanel[hidden]{display:none}
+.doc{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg2);transition:border-color .2s,transform .2s}
+.doc:hover{border-color:var(--ac);transform:translateY(-2px)}
+.doc img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.doc div{padding:10px 12px 12px;font-size:13.5px;line-height:1.45;color:var(--hi);font-weight:500}
+.doc small{display:block;margin-top:4px;color:var(--mut);font-weight:400;font-size:12.5px}
 .code{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .code figure{margin:0}.code img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
 .code figcaption{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.5}
@@ -111,7 +120,7 @@ footer{font-size:13px;color:var(--mut)}
    <div class="h">소개</div>
    <p>모작 네 편을 만들며 <b>지역별 전투 능력 해금, 무기 교체, 턴제 전투, 던전 생태계</b> 같은 규칙을 기획하고, C++과 DirectX로 직접 구현해 의도대로 동작하는지 확인했습니다.</p>
    <p>4인 팀에서는 팀장으로 무기 전투 시스템과 EventBus를 맡았고, 6인 팀에서는 콘텐츠 공동 기획과 VFX를 전담했습니다. 기획서는 규칙 · 데이터 · 상태로 나눠 쓰고, 원작에서 가져온 규칙과 직접 설계한 부분을 구분해 적습니다.</p>
-   <p>최근에는 <b>로스트아크 낙원: 지옥</b>을 역기획하며 보상 구조를 확률로 계산하고 개선안을 제안했습니다. 영상으로 결과를 먼저 보시고, 기획서와 기술 상세는 각 프로젝트의 Notion 링크에서 보실 수 있습니다.</p>
+   <p>최근에는 <b>로스트아크 낙원: 지옥</b>을 역기획하며 보상 구조를 확률로 계산하고 개선안을 제안했습니다. 영상으로 결과를 먼저 보시고, 각 프로젝트의 <b>기획서 보기</b>에서 기획서 PDF를, <b>코드 · 기술 스택 보기</b>에서 Notion 정리를 보실 수 있습니다.</p>
   </section>
 
   <section id="projects">
@@ -133,9 +142,9 @@ footer{font-size:13px;color:var(--mut)}
       <li>열쇠 등급별 도달 층 · 성장 기간을 확률 계산으로 산출 (무기 1단계: 1위 18.3주 · 하위 41.6주)</li>
       <li>개선안 A: 중앙 강하의 확률 · 비용 공개 / B: 1640 구간 최소 수급 보장으로 최저 충당률 1.7% → 17.5%</li>
      </ul>
-     <div class="docs"><div><b>81쪽</b>로스트아크_낙원지옥_역기획서 (PART 01 ~ 10)</div></div>
      <div class="tags"><span>역기획</span><span>확률 계산</span><span>보상 설계</span></div>
-     <a class="more" data-notion="lostark" href="#" target="_blank" rel="noopener">Notion에서 역기획서 보기</a>
+     <div class="acts"><button class="more toggle" type="button" aria-expanded="false" aria-controls="d-lostark">기획서 보기</button></div>
+     <div class="dpanel" id="d-lostark" hidden></div>
     </div>
    </article>
    <article class="proj">
@@ -168,33 +177,29 @@ footer{font-size:13px;color:var(--mut)}
 {
 // ▼ 프로젝트별 Notion 페이지가 따로 있으면 아래 주소만 바꾸면 됩니다. (비워 두면 대표 Notion으로 연결)
 const NOTION_MAIN = "https://app.notion.com/p/d566a580079e8277b50b01a57750c89b";
-const NOTION = { dna: "", wizordum: "", p3r: "", hero: "", lostark: "" };
+const NOTION = { dna: "", wizordum: "", p3r: "", hero: "" };
 
 const P = [
  { id:"dna", when:"2026.01 ~ 04<small>6인 팀 · 약 2.4개월</small>", title:"Duet Night Abyss 모작", genre:"오픈월드 액션 RPG",
    meta:"콘텐츠 공동 기획 · VFX 전담", img:"assets/dna.jpg", yt:"Onc4aZWWWQs",
-   ts:[["첫 전투",564],["보스 약점 · QTE",800],["이동형 NPC",1123],["이도류 갱도",1210]],
    pts:["양손검 → E → Q → 이도류 지역별 해금 구조 기획","지역 · 무기별 VFX 색 대비와 맵 환경 이펙트 기획","보스 HP 기반 약점 노출 · QTE 패턴 공동 기획","EffectTool · WBOIT · GPU 파티클 직접 구현"],
-   docs:[["51쪽","단계별 성장 및 전투 해금 · 컨텐츠 기획서"],["40쪽","보스전 그로기 및 QTE · 전투 기획서"],["44쪽","NPC 상호작용 및 퀘스트 · 시스템 분석 개선안"]],
+   docs:[["dna-growth","단계별 스킬 해금 및 성장 콘텐츠",51],["dna-boss-qte","시빌라 보스전 약점 노출 및 QTE",40],["dna-npc-quest","주점 · 빈민촌 NPC · 퀘스트 분석 및 개선",44]],
    tags:["DirectX 11","C++","HLSL"] },
  { id:"wizordum", when:"2025.07 ~ 09<small>4인 팀 · 약 1개월</small>", title:"Wizordum 모작", genre:"레트로 FPS 액션",
    meta:"팀장 · 무기 · 카메라 · 아이템 프레임워크", img:"assets/wizordum.jpg", yt:"RYM3ejzdfAY",
-   ts:[["교체",50],["공격",124],["상점",337],["스킬",378]],
    pts:["EventBus로 시스템 13종 연결","ObjectPooling + 세대 번호 핸들","워커 스레드 Partition: 주변 칸만 갱신 · 그리기","무기 상태 15종 · 플레이어 무기 5종"],
-   docs:[["46쪽","무기 전투 및 프레임워크 · 시스템 기획서"]], tags:["DirectX 9","C++","Json"] },
+   docs:[["wizordum","프레임워크 · 무기 시스템",46]], tags:["DirectX 9","C++","Json"] },
  { id:"p3r", when:"2025.09 ~ 2026.01<small>개인 · 약 4개월</small>", title:"Persona 3 Reload 모작", genre:"턴제 RPG",
    meta:"기획 · 구현 전체", img:"assets/p3r.jpg", yt:"VkWz6i8Bys0",
-   ts:[["전투",165],["페르소나",296],["보스",438],["보스 2",525],["보스 3",580]],
    pts:["통상 · 시나리오 · 보스전 3유형별 허용 행동 설계","보스 HP 기준 3페이즈 전환 · 데이터 Json 분리","전투 · 대화 · 컷신별 카메라 상태 전환","비정상 종료 시 마지막 전투 장소 복구 처리"],
-   docs:[["42쪽","시나리오 전투 및 보스 페이즈 · 컨텐츠 기획서"]], tags:["DirectX 11","C++","Json"] },
+   docs:[["p3r","시나리오 · 보스 전투 및 페이즈 전환",42]], tags:["DirectX 11","C++","Json"] },
  { id:"hero", when:"2025.07<small>개인 · 약 2주</small>", title:"용사 주제에 건방지다 모작", genre:"던전 생태계 시뮬레이션",
    meta:"기획 · 구현 전체", img:"assets/hero.jpg", yt:"reE4FyfWNT8",
-   ts:[["던전 구성",66],["노말모드",147],["하드모드",225]],
    pts:["원작의 이동 · 포식 · 번식 · 사망 규칙 분석","포식 · 사망 시 개체 ↔ 타일 양분 이동 (총량 보존)","하드모드 마분 발생과 마분 계열 몬스터 등장","방문 횟수 기반 용사 탐색 · 귀환 AI 구현"],
-   docs:[["49쪽","양분 생태계 및 용사 AI · 시스템 기획서"]], tags:["WinAPI","C++"] }
+   docs:[["hero","양분 생태계 · 용사 AI",49]], tags:["WinAPI","C++"] }
 ];
+const docCard = d => `<a class="doc" href="docs/${d[0]}.pdf" target="_blank" rel="noopener"><img src="assets/docs/${d[0]}.jpg" alt="${d[1]} 기획서 표지" loading="lazy"><div>${d[1]}<small>${d[2]}쪽 · PDF로 열기 ↗</small></div></a>`;
 const nl = id => NOTION[id] || NOTION_MAIN;
-const mm = s => String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 document.getElementById("plist").innerHTML = P.map(p => `
  <article class="proj">
   <div class="when">${p.when}</div>
@@ -204,15 +209,24 @@ document.getElementById("plist").innerHTML = P.map(p => `
    <button class="video" type="button" data-yt="${p.yt}" aria-label="${p.title} 플레이 영상 재생">
     <img src="${p.img}" alt="${p.title} 플레이 화면" loading="lazy"><span class="play"></span>
    </button>
-   <div class="ts">${p.ts.map(t=>`<a href="https://www.youtube.com/watch?v=${p.yt}&t=${t[1]}s" target="_blank" rel="noopener">${t[0]} ${mm(t[1])}</a>`).join("")}</div>
+   <a class="ytl" href="https://www.youtube.com/watch?v=${p.yt}" target="_blank" rel="noopener">YouTube에서 전체 영상 보기 ↗</a>
    <ul class="pts">${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul>
-   <div class="docs">${p.docs.map(d=>`<div><b>${d[0]}</b>${d[1]}</div>`).join("")}</div>
    <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
-   <a class="more" href="${nl(p.id)}" target="_blank" rel="noopener">Notion에서 기획서 · 기술 상세 보기</a>
+   <div class="acts">
+    <button class="more toggle" type="button" aria-expanded="false" aria-controls="d-${p.id}">기획서 보기${p.docs.length>1?` (${p.docs.length}종)`:""}</button>
+    <a class="more" href="${nl(p.id)}" target="_blank" rel="noopener">코드 · 기술 스택 보기</a>
+   </div>
+   <div class="dpanel" id="d-${p.id}" hidden>${p.docs.map(docCard).join("")}</div>
   </div>
  </article>`).join("");
 
-for (const a of document.querySelectorAll("[data-notion]")) a.href = nl(a.dataset.notion);
+document.getElementById("d-lostark").innerHTML = docCard(["lostark","로스트아크 낙원: 지옥 역기획서",81]);
+document.addEventListener("click", e => {
+ const t = e.target.closest(".toggle"); if (!t) return;
+ const p = document.getElementById(t.getAttribute("aria-controls"));
+ const open = t.getAttribute("aria-expanded") !== "true";
+ t.setAttribute("aria-expanded", open); p.hidden = !open;
+});
 
 // 썸네일을 누르면 그 자리에서 YouTube 영상 재생
 document.addEventListener("click", e => {
