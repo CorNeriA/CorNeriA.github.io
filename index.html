@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>최정우 · 게임 기획자</title>
+<meta name="description" content="게임의 규칙을 설계하고 직접 구현해 검증하는 기획자 최정우의 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 조용하고 단단한 개인 포트폴리오, 팀원 사이트와 같은 2단 구조
+   IDEA: 왼쪽은 명함(고정), 오른쪽은 플레이 영상이 붙은 프로젝트 기록장
+   PICTURE: 각 프로젝트의 실제 플레이 화면, 누르면 그 자리에서 영상 재생
+   COLOUR and TYPE: 깊은 남색 바탕, 청록 강조 하나, Noto Sans KR
+   LAYOUT: 넓은 화면은 좌측 고정 + 우측 스크롤, 900px 아래는 한 줄 */
+:root{color-scheme:dark;--bg:#0c1726;--bg2:#112033;--ink:#cdd6e3;--hi:#eef3f9;--mut:#8796ab;--line:#22344b;--ac:#4fd1c5;--acbg:rgba(79,209,197,.1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+.side{position:sticky;top:0;height:100vh;padding:88px 0 56px;display:flex;flex-direction:column}
+h1{margin:0;font-size:46px;line-height:1.1;color:var(--hi);font-weight:800}
+.role{margin:12px 0 0;font-size:19px;color:var(--hi);font-weight:500}
+.tag{margin:14px 0 0;color:var(--mut);max-width:24em}
+nav{margin-top:44px}
+nav a{display:flex;align-items:center;gap:14px;padding:6px 0;font-size:14px;color:var(--mut);font-weight:500}
+nav a::before{content:"";width:28px;height:1px;background:var(--mut);transition:width .2s,background .2s}
+nav a.on,nav a:hover{color:var(--hi)}nav a.on::before,nav a:hover::before{width:56px;background:var(--hi)}
+.stack{margin-top:40px}
+.stack h2{font-size:14px;color:var(--hi);margin:0 0 10px}
+.stack dt{font-size:12.5px;color:var(--mut);margin-top:10px}
+.stack dd{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;line-height:1;padding:7px 9px;border:1px solid var(--line);border-radius:4px;color:var(--ink);background:var(--bg2)}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--hi);padding-top:28px}
+.links a:hover{color:var(--ac)}
+main{padding:88px 0 96px}
+section{margin-bottom:104px}
+.h{display:none}
+.about p{margin:0 0 16px}.about b{color:var(--hi);font-weight:500}
+.sec{font-size:24px;color:var(--hi);margin:0 0 28px;font-weight:700}
+.proj{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px;margin:0 -22px 18px;border-radius:8px;transition:background .2s}
+.proj:hover{background:rgba(17,32,51,.7)}
+.when{font-size:13px;color:var(--mut);line-height:1.5;padding-top:3px}
+.when small{display:block;margin-top:6px}
+.proj h3{margin:0;font-size:19px;color:var(--hi);line-height:1.35}
+.proj h3 span{font-size:13px;color:var(--mut);font-weight:400;margin-left:6px}
+.meta{font-size:14px;color:var(--ac);margin:4px 0 12px;font-weight:500}
+.video{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#000;cursor:pointer;padding:0}
+.video img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;transition:opacity .2s,transform .4s}
+.video:hover img{opacity:1;transform:scale(1.02)}
+.video .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(12,23,38,.78);border:2px solid var(--hi);display:grid;place-items:center}
+.video .play::after{content:"";border-left:18px solid var(--hi);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.still{width:100%;border-radius:6px;border:1px solid var(--line);display:block}
+.ts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.ts a{font-size:12.5px;padding:5px 9px;border-radius:999px;background:var(--acbg);color:var(--ac)}
+.ts a:hover{background:rgba(79,209,197,.2)}
+ul.pts{margin:14px 0 0;padding-left:18px;font-size:15px}
+ul.pts li{margin:4px 0}
+.docs{margin-top:14px;font-size:13.5px;color:var(--mut)}
+.docs div{padding:3px 0}.docs b{color:var(--ink);font-weight:500;margin-right:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--acbg);color:var(--ac);font-weight:500}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:15px;font-weight:700;color:var(--hi);border-bottom:1px solid transparent}
+.more:hover{color:var(--ac);border-color:var(--ac)}
+.more::after{content:"→";transition:transform .2s}.more:hover::after{transform:translateX(4px)}
+.code{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.code figure{margin:0}.code img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
+.code figcaption{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.5}
+.code figcaption b{display:block;color:var(--hi);font-weight:500}
+footer{font-size:13px;color:var(--mut)}
+@media(max-width:900px){
+ .wrap{display:block}.side{position:static;height:auto;padding:56px 0 8px}
+ nav{display:none}.links{margin-top:28px}
+ main{padding-top:48px}.h{display:block;position:sticky;top:0;z-index:2;margin:0 -20px 20px;padding:14px 20px;background:rgba(12,23,38,.9);backdrop-filter:blur(6px);font-size:13px;font-weight:700;color:var(--hi)}
+ .sec{display:none}
+}
+@media(max-width:600px){h1{font-size:38px}.proj{grid-template-columns:1fr;gap:6px;padding:16px;margin:0 -16px 12px}.code{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="side">
+  <h1>최정우</h1>
+  <p class="role">게임 콘텐츠 · 시스템 기획 (신입)</p>
+  <p class="tag">게임의 규칙을 설계하고, 직접 구현해 검증하는 기획자입니다.</p>
+  <nav aria-label="섹션">
+   <a href="#about">소개</a><a href="#projects">개발 프로젝트</a><a href="#reverse">역기획 · AI</a><a href="#evidence">구현 근거</a>
+  </nav>
+  <div class="stack">
+   <h2>기술 스택</h2>
+   <dl style="margin:0">
+    <dt>언어</dt><dd><span class="chip">C++</span><span class="chip">HLSL</span><span class="chip">Json</span></dd>
+    <dt>엔진 · API</dt><dd><span class="chip">DirectX 11</span><span class="chip">DirectX 9</span><span class="chip">WinAPI</span></dd>
+    <dt>도구</dt><dd><span class="chip">Visual Studio</span><span class="chip">ImGui</span><span class="chip">Git</span><span class="chip">Notion</span><span class="chip">PowerPoint</span><span class="chip">Claude</span></dd>
+   </dl>
+  </div>
+  <div class="links">
+   <a id="l-git" href="https://github.com/CorNeriA?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a>
+   <a id="l-notion" href="https://app.notion.com/p/d566a580079e8277b50b01a57750c89b" target="_blank" rel="noopener">Notion 상세 ↗</a>
+   <span>jwroyroy1@naver.com</span>
+  </div>
+ </header>
+
+ <main>
+  <section id="about" class="about">
+   <div class="h">소개</div>
+   <p>모작 네 편을 만들며 <b>지역별 전투 능력 해금, 무기 교체, 턴제 전투, 던전 생태계</b> 같은 규칙을 기획하고, C++과 DirectX로 직접 구현해 의도대로 동작하는지 확인했습니다.</p>
+   <p>4인 팀에서는 팀장으로 무기 전투 시스템과 EventBus를 맡았고, 6인 팀에서는 콘텐츠 공동 기획과 VFX를 전담했습니다. 기획서는 규칙 · 데이터 · 상태로 나눠 쓰고, 원작에서 가져온 규칙과 직접 설계한 부분을 구분해 적습니다.</p>
+   <p>최근에는 <b>로스트아크 낙원: 지옥</b>을 역기획하며 보상 구조를 확률로 계산하고 개선안을 제안했습니다. 영상으로 결과를 먼저 보시고, 기획서와 기술 상세는 각 프로젝트의 Notion 링크에서 보실 수 있습니다.</p>
+  </section>
+
+  <section id="projects">
+   <h2 class="sec">개발 프로젝트</h2><div class="h">개발 프로젝트</div>
+   <div id="plist"></div>
+  </section>
+
+  <section id="reverse">
+   <h2 class="sec">역기획 · AI</h2><div class="h">역기획 · AI</div>
+   <article class="proj">
+    <div class="when">2026.11<small>개인</small></div>
+    <div>
+     <h3>로스트아크 낙원: 지옥 역기획<span>MMORPG · 시즌 보상 콘텐츠</span></h3>
+     <p class="meta">분석 · 계산 · 문서 작성 전체 · Claude 활용</p>
+     <img class="still" src="assets/lostark.jpg" alt="로스트아크 낙원 지옥 61층 전투 장면 (실제 게임 화면)" loading="lazy">
+     <ul class="pts">
+      <li>강하 1회를 12단계 · 15개 테이블로 재구성</li>
+      <li>실제 화면 25장과 플레이어 확인으로 규칙 확정</li>
+      <li>열쇠 등급별 도달 층 · 성장 기간을 확률 계산으로 산출 (무기 1단계: 1위 18.3주 · 하위 41.6주)</li>
+      <li>개선안 A: 중앙 강하의 확률 · 비용 공개 / B: 1640 구간 최소 수급 보장으로 최저 충당률 1.7% → 17.5%</li>
+     </ul>
+     <div class="docs"><div><b>81쪽</b>로스트아크_낙원지옥_역기획서 (PART 01 ~ 10)</div></div>
+     <div class="tags"><span>역기획</span><span>확률 계산</span><span>보상 설계</span></div>
+     <a class="more" data-notion="lostark" href="#" target="_blank" rel="noopener">Notion에서 역기획서 보기</a>
+    </div>
+   </article>
+   <article class="proj">
+    <div class="when">사이드<small>개인</small></div>
+    <div>
+     <h3>NIKKE DECK<span>스테이지별 편성 정보 플랫폼</span></h3>
+     <p class="meta">정보 · 화면 구조 기획 · 웹 구현은 Claude를 개발 보조로 활용</p>
+     <img class="still" src="assets/nikkedeck.jpg" alt="NIKKE DECK 웹사이트 화면" loading="lazy">
+     <div class="tags"><span>정보 구조</span><span>웹</span><span>Claude</span></div>
+     <a class="more" href="https://nikkedeck.netlify.app/" target="_blank" rel="noopener">사이트 열기</a>
+    </div>
+   </article>
+  </section>
+
+  <section id="evidence">
+   <h2 class="sec">구현 근거</h2><div class="h">구현 근거</div>
+   <div class="code">
+    <figure><img src="assets/code1.jpg" alt="EffectTool 실행 화면과 Shape 목록 코드" loading="lazy"><figcaption><b>EffectTool</b>실행 화면 + 핵심 코드 · Duet Night Abyss</figcaption></figure>
+    <figure><img src="assets/dial.jpg" alt="Wizordum 무기 교체 다이얼 화면" loading="lazy"><figcaption><b>무기 교체 다이얼</b>Tab → 표시 → 선택 → 장착 · Wizordum</figcaption></figure>
+    <figure><img src="assets/code3.jpg" alt="TurnBase 턴 판정 코드" loading="lazy"><figcaption><b>TurnBase</b>턴 판정 · 재행동권 코드 · Persona 3 Reload</figcaption></figure>
+   </div>
+   <p style="font-size:14px;color:var(--mut);margin-top:18px">전체 소스: <a href="https://github.com/CorNeriA?tab=repositories" target="_blank" rel="noopener" style="color:var(--ac)">github.com/CorNeriA</a></p>
+  </section>
+
+  <footer>최정우 · 게임 콘텐츠 · 시스템 기획 · 레이아웃은 팀원 강병준 님의 포트폴리오 구성을 참고해 직접 만들었습니다.</footer>
+ </main>
+</div>
+
+<script>
+{
+// ▼ 프로젝트별 Notion 페이지가 따로 있으면 아래 주소만 바꾸면 됩니다. (비워 두면 대표 Notion으로 연결)
+const NOTION_MAIN = "https://app.notion.com/p/d566a580079e8277b50b01a57750c89b";
+const NOTION = { dna: "", wizordum: "", p3r: "", hero: "", lostark: "" };
+
+const P = [
+ { id:"dna", when:"2026.01 ~ 04<small>6인 팀 · 약 2.4개월</small>", title:"Duet Night Abyss 모작", genre:"오픈월드 액션 RPG",
+   meta:"콘텐츠 공동 기획 · VFX 전담", img:"assets/dna.jpg", yt:"Onc4aZWWWQs",
+   ts:[["첫 전투",564],["보스 약점 · QTE",800],["이동형 NPC",1123],["이도류 갱도",1210]],
+   pts:["양손검 → E → Q → 이도류 지역별 해금 구조 기획","지역 · 무기별 VFX 색 대비와 맵 환경 이펙트 기획","보스 HP 기반 약점 노출 · QTE 패턴 공동 기획","EffectTool · WBOIT · GPU 파티클 직접 구현"],
+   docs:[["51쪽","단계별 성장 및 전투 해금 · 컨텐츠 기획서"],["40쪽","보스전 그로기 및 QTE · 전투 기획서"],["44쪽","NPC 상호작용 및 퀘스트 · 시스템 분석 개선안"]],
+   tags:["DirectX 11","C++","HLSL"] },
+ { id:"wizordum", when:"2025.07 ~ 09<small>4인 팀 · 약 1개월</small>", title:"Wizordum 모작", genre:"레트로 FPS 액션",
+   meta:"팀장 · 무기 · 카메라 · 아이템 프레임워크", img:"assets/wizordum.jpg", yt:"RYM3ejzdfAY",
+   ts:[["교체",50],["공격",124],["상점",337],["스킬",378]],
+   pts:["EventBus로 시스템 13종 연결","ObjectPooling + 세대 번호 핸들","워커 스레드 Partition: 주변 칸만 갱신 · 그리기","무기 상태 15종 · 플레이어 무기 5종"],
+   docs:[["46쪽","무기 전투 및 프레임워크 · 시스템 기획서"]], tags:["DirectX 9","C++","Json"] },
+ { id:"p3r", when:"2025.09 ~ 2026.01<small>개인 · 약 4개월</small>", title:"Persona 3 Reload 모작", genre:"턴제 RPG",
+   meta:"기획 · 구현 전체", img:"assets/p3r.jpg", yt:"VkWz6i8Bys0",
+   ts:[["전투",165],["페르소나",296],["보스",438],["보스 2",525],["보스 3",580]],
+   pts:["통상 · 시나리오 · 보스전 3유형별 허용 행동 설계","보스 HP 기준 3페이즈 전환 · 데이터 Json 분리","전투 · 대화 · 컷신별 카메라 상태 전환","비정상 종료 시 마지막 전투 장소 복구 처리"],
+   docs:[["42쪽","시나리오 전투 및 보스 페이즈 · 컨텐츠 기획서"]], tags:["DirectX 11","C++","Json"] },
+ { id:"hero", when:"2025.07<small>개인 · 약 2주</small>", title:"용사 주제에 건방지다 모작", genre:"던전 생태계 시뮬레이션",
+   meta:"기획 · 구현 전체", img:"assets/hero.jpg", yt:"reE4FyfWNT8",
+   ts:[["던전 구성",66],["노말모드",147],["하드모드",225]],
+   pts:["원작의 이동 · 포식 · 번식 · 사망 규칙 분석","포식 · 사망 시 개체 ↔ 타일 양분 이동 (총량 보존)","하드모드 마분 발생과 마분 계열 몬스터 등장","방문 횟수 기반 용사 탐색 · 귀환 AI 구현"],
+   docs:[["49쪽","양분 생태계 및 용사 AI · 시스템 기획서"]], tags:["WinAPI","C++"] }
+];
+const nl = id => NOTION[id] || NOTION_MAIN;
+const mm = s => String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+document.getElementById("plist").innerHTML = P.map(p => `
+ <article class="proj">
+  <div class="when">${p.when}</div>
+  <div>
+   <h3>${p.title}<span>${p.genre}</span></h3>
+   <p class="meta">${p.meta}</p>
+   <button class="video" type="button" data-yt="${p.yt}" aria-label="${p.title} 플레이 영상 재생">
+    <img src="${p.img}" alt="${p.title} 플레이 화면" loading="lazy"><span class="play"></span>
+   </button>
+   <div class="ts">${p.ts.map(t=>`<a href="https://www.youtube.com/watch?v=${p.yt}&t=${t[1]}s" target="_blank" rel="noopener">${t[0]} ${mm(t[1])}</a>`).join("")}</div>
+   <ul class="pts">${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul>
+   <div class="docs">${p.docs.map(d=>`<div><b>${d[0]}</b>${d[1]}</div>`).join("")}</div>
+   <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+   <a class="more" href="${nl(p.id)}" target="_blank" rel="noopener">Notion에서 기획서 · 기술 상세 보기</a>
+  </div>
+ </article>`).join("");
+
+for (const a of document.querySelectorAll("[data-notion]")) a.href = nl(a.dataset.notion);
+
+// 썸네일을 누르면 그 자리에서 YouTube 영상 재생
+document.addEventListener("click", e => {
+ const b = e.target.closest(".video"); if (!b || b.querySelector("iframe")) return;
+ const f = document.createElement("iframe");
+ f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+ f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = b.getAttribute("aria-label");
+ b.appendChild(f);
+});
+
+// 왼쪽 목차: 지금 보고 있는 섹션 표시
+const links = [...document.querySelectorAll("nav a")];
+const spy = new IntersectionObserver(es => es.forEach(en => {
+ if (en.isIntersecting) links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + en.target.id));
+}), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("main section").forEach(s => spy.observe(s));
+}
+</script>
+</body>
+</html>
