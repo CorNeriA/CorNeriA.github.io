@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 조용하고 단단한 개인 포트폴리오, 팀원 사이트와 같은 2단 구조
+/* VOICE: 조용하고 단단한 개인 포트폴리오, 2단 구조
    IDEA: 왼쪽은 명함(고정), 오른쪽은 플레이 영상이 붙은 프로젝트 기록장
    PICTURE: 각 프로젝트의 실제 플레이 화면, 누르면 그 자리에서 영상 재생
    COLOUR and TYPE: 깊은 남색 바탕, 청록 강조 하나, Noto Sans KR
@@ -41,7 +41,8 @@ section{margin-bottom:104px}
 .h{display:none}
 .about p{margin:0 0 16px}.about b{color:var(--hi);font-weight:500}
 .sec{font-size:24px;color:var(--hi);margin:0 0 28px;font-weight:700}
-.proj{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px;margin:0 -22px 18px;border-radius:8px;transition:background .2s}
+.proj{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:32px 22px;margin:0 -22px;border-radius:8px;transition:background .2s;position:relative}
+.proj+.proj::before{content:"";position:absolute;left:22px;right:22px;top:0;border-top:1px solid var(--line)}
 .proj:hover{background:rgba(17,32,51,.7)}
 .when{font-size:13px;color:var(--mut);line-height:1.5;padding-top:3px}
 .when small{display:block;margin-top:6px}
@@ -71,11 +72,12 @@ ul.pts li{margin:4px 0}
 .acts .more.toggle::after{content:"▾"}.acts .more.toggle[aria-expanded=true]::after{content:"▴";transform:none}
 .dpanel{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:14px}
 .dpanel[hidden]{display:none}
+.dpanel:has(.doc:only-child){grid-template-columns:minmax(0,280px)}
 .doc{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg2);transition:border-color .2s,transform .2s}
 .doc:hover{border-color:var(--ac);transform:translateY(-2px)}
 .doc img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .doc div{padding:10px 12px 12px;font-size:13.5px;line-height:1.45;color:var(--hi);font-weight:500}
-.doc small{display:block;margin-top:4px;color:var(--mut);font-weight:400;font-size:12.5px}
+.doc small{display:block;margin-top:4px;color:var(--mut);font-weight:400;font-size:12px;overflow-wrap:anywhere;word-break:break-all}
 .code{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .code figure{margin:0}.code img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
 .code figcaption{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.5}
@@ -87,7 +89,7 @@ footer{font-size:13px;color:var(--mut)}
  main{padding-top:48px}.h{display:block;position:sticky;top:0;z-index:2;margin:0 -20px 20px;padding:14px 20px;background:rgba(12,23,38,.9);backdrop-filter:blur(6px);font-size:13px;font-weight:700;color:var(--hi)}
  .sec{display:none}
 }
-@media(max-width:600px){h1{font-size:38px}.proj{grid-template-columns:1fr;gap:6px;padding:16px;margin:0 -16px 12px}.code{grid-template-columns:1fr}}
+@media(max-width:600px){h1{font-size:38px}.proj{grid-template-columns:1fr;gap:6px;padding:24px 16px;margin:0 -16px}.proj+.proj::before{left:16px;right:16px}.code{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -110,6 +112,7 @@ footer{font-size:13px;color:var(--mut)}
   </div>
   <div class="links">
    <a id="l-git" href="https://github.com/CorNeriA?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a>
+   <a href="docs/%EA%B2%8C%EC%9E%84%EA%B8%B0%ED%9A%8D_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%A2%85%ED%95%A9%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4.pdf" target="_blank" rel="noopener">종합 포트폴리오 PDF ↗</a>
    <a id="l-notion" href="https://app.notion.com/p/d566a580079e8277b50b01a57750c89b" target="_blank" rel="noopener">Notion 상세 ↗</a>
    <span>jwroyroy1@naver.com</span>
   </div>
@@ -169,7 +172,7 @@ footer{font-size:13px;color:var(--mut)}
    <p style="font-size:14px;color:var(--mut);margin-top:18px">전체 소스: <a href="https://github.com/CorNeriA?tab=repositories" target="_blank" rel="noopener" style="color:var(--ac)">github.com/CorNeriA</a></p>
   </section>
 
-  <footer>최정우 · 게임 콘텐츠 · 시스템 기획 · 레이아웃은 팀원 강병준 님의 포트폴리오 구성을 참고해 직접 만들었습니다.</footer>
+  <footer>최정우 · 게임 콘텐츠 · 시스템 기획</footer>
  </main>
 </div>
 
@@ -183,22 +186,22 @@ const P = [
  { id:"dna", when:"2026.01 ~ 04<small>6인 팀 · 약 2.4개월</small>", title:"Duet Night Abyss 모작", genre:"오픈월드 액션 RPG",
    meta:"콘텐츠 공동 기획 · VFX 전담", img:"assets/dna.jpg", yt:"Onc4aZWWWQs",
    pts:["양손검 → E → Q → 이도류 지역별 해금 구조 기획","지역 · 무기별 VFX 색 대비와 맵 환경 이펙트 기획","보스 HP 기반 약점 노출 · QTE 패턴 공동 기획","EffectTool · WBOIT · GPU 파티클 직접 구현"],
-   docs:[["dna-growth","단계별 스킬 해금 및 성장 콘텐츠",51],["dna-boss-qte","시빌라 보스전 약점 노출 및 QTE",40],["dna-npc-quest","주점 · 빈민촌 NPC · 퀘스트 분석 및 개선",44]],
+   docs:[["dna-growth","DuetNightAbyss_단계별성장및전투해금_콘텐츠기획서","단계별 스킬 해금 및 성장 콘텐츠",51],["dna-boss-qte","DuetNightAbyss_보스전그로기및QTE_전투기획서","시빌라 보스전 약점 노출 및 QTE",40],["dna-npc-quest","DuetNightAbyss_NPC상호작용및퀘스트_시스템분석개선안","주점 · 빈민촌 NPC · 퀘스트 분석 및 개선",44]],
    tags:["DirectX 11","C++","HLSL"] },
  { id:"wizordum", when:"2025.07 ~ 09<small>4인 팀 · 약 1개월</small>", title:"Wizordum 모작", genre:"레트로 FPS 액션",
    meta:"팀장 · 무기 · 카메라 · 아이템 프레임워크", img:"assets/wizordum.jpg", yt:"RYM3ejzdfAY",
    pts:["EventBus로 시스템 13종 연결","ObjectPooling + 세대 번호 핸들","워커 스레드 Partition: 주변 칸만 갱신 · 그리기","무기 상태 15종 · 플레이어 무기 5종"],
-   docs:[["wizordum","프레임워크 · 무기 시스템",46]], tags:["DirectX 9","C++","Json"] },
+   docs:[["wizordum","Wizordum_무기전투및프레임워크_시스템기획서","프레임워크 · 무기 시스템",46]], tags:["DirectX 9","C++","Json"] },
  { id:"p3r", when:"2025.09 ~ 2026.01<small>개인 · 약 4개월</small>", title:"Persona 3 Reload 모작", genre:"턴제 RPG",
    meta:"기획 · 구현 전체", img:"assets/p3r.jpg", yt:"VkWz6i8Bys0",
    pts:["통상 · 시나리오 · 보스전 3유형별 허용 행동 설계","보스 HP 기준 3페이즈 전환 · 데이터 Json 분리","전투 · 대화 · 컷신별 카메라 상태 전환","비정상 종료 시 마지막 전투 장소 복구 처리"],
-   docs:[["p3r","시나리오 · 보스 전투 및 페이즈 전환",42]], tags:["DirectX 11","C++","Json"] },
+   docs:[["p3r","Persona3Reload_시나리오전투및보스페이즈_콘텐츠기획서","시나리오 · 보스 전투 및 페이즈 전환",42]], tags:["DirectX 11","C++","Json"] },
  { id:"hero", when:"2025.07<small>개인 · 약 2주</small>", title:"용사 주제에 건방지다 모작", genre:"던전 생태계 시뮬레이션",
    meta:"기획 · 구현 전체", img:"assets/hero.jpg", yt:"reE4FyfWNT8",
    pts:["원작의 이동 · 포식 · 번식 · 사망 규칙 분석","포식 · 사망 시 개체 ↔ 타일 양분 이동 (총량 보존)","하드모드 마분 발생과 마분 계열 몬스터 등장","방문 횟수 기반 용사 탐색 · 귀환 AI 구현"],
-   docs:[["hero","양분 생태계 · 용사 AI",49]], tags:["WinAPI","C++"] }
+   docs:[["hero","용사주제에건방지다_양분생태계및용사AI_시스템기획서","양분 생태계 · 용사 AI",49]], tags:["WinAPI","C++"] }
 ];
-const docCard = d => `<a class="doc" href="docs/${d[0]}.pdf" target="_blank" rel="noopener"><img src="assets/docs/${d[0]}.jpg" alt="${d[1]} 기획서 표지" loading="lazy"><div>${d[1]}<small>${d[2]}쪽 · PDF로 열기 ↗</small></div></a>`;
+const docCard = d => `<a class="doc" href="docs/${encodeURIComponent(d[1])}.pdf" target="_blank" rel="noopener"><img src="assets/docs/${d[0]}.jpg" alt="${d[2]} 표지" loading="lazy"><div>${d[2]}<small>${d[3]}쪽 · ${d[1]}.pdf ↗</small></div></a>`;
 const nl = id => NOTION[id] || NOTION_MAIN;
 document.getElementById("plist").innerHTML = P.map(p => `
  <article class="proj">
@@ -220,7 +223,7 @@ document.getElementById("plist").innerHTML = P.map(p => `
   </div>
  </article>`).join("");
 
-document.getElementById("d-lostark").innerHTML = docCard(["lostark","로스트아크 낙원: 지옥 역기획서",81]);
+document.getElementById("d-lostark").innerHTML = docCard(["lostark","LostArk_낙원지옥_역기획서","로스트아크 낙원: 지옥 역기획서",81]);
 document.addEventListener("click", e => {
  const t = e.target.closest(".toggle"); if (!t) return;
  const p = document.getElementById(t.getAttribute("aria-controls"));
