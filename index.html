@@ -20,7 +20,7 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,20px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}
 .side{position:sticky;top:0;height:100vh;padding:88px 0 56px;display:flex;flex-direction:column}
 h1{margin:0;font-size:46px;line-height:1.1;color:var(--hi);font-weight:800}
 .role{margin:12px 0 0;font-size:19px;color:var(--hi);font-weight:500}
@@ -41,42 +41,44 @@ section{margin-bottom:104px}
 .h{display:none}
 .about p{margin:0 0 16px}.about b{color:var(--hi);font-weight:500}
 .sec{font-size:24px;color:var(--hi);margin:0 0 28px;font-weight:700}
-.proj{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:32px 22px;margin:0 -22px;border-radius:8px;transition:background .2s;position:relative}
-.proj+.proj::before{content:"";position:absolute;left:22px;right:22px;top:0;border-top:1px solid var(--line)}
-.proj:hover{background:rgba(17,32,51,.7)}
-.when{font-size:13px;color:var(--mut);line-height:1.5;padding-top:3px}
-.when small{display:block;margin-top:6px}
-.proj h3{margin:0;font-size:19px;color:var(--hi);line-height:1.35}
-.proj h3 span{font-size:13px;color:var(--mut);font-weight:400;margin-left:6px}
-.meta{font-size:14px;color:var(--ac);margin:4px 0 12px;font-weight:500}
-.video{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#000;cursor:pointer;padding:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cards:has(.dpanel:not([hidden])){align-items:start}
+.proj{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s}
+.proj:hover{border-color:rgba(79,209,197,.5);transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.proj .body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
+.when{font-size:12.5px;color:var(--mut);line-height:1.5}
+.when small{display:inline;font-size:inherit}.when small::before{content:" · "}
+.proj h3{margin:4px 0 0;font-size:17px;color:var(--hi);line-height:1.4}
+.proj h3 span{display:block;font-size:13px;color:var(--mut);font-weight:400;margin:2px 0 0}
+.meta{font-size:13.5px;color:var(--ac);margin:6px 0 0;font-weight:500;line-height:1.5}
+.video{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:0;overflow:hidden;border:0;border-bottom:1px solid var(--line);background:#000;cursor:pointer;padding:0}
 .video img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;transition:opacity .2s,transform .4s}
 .video:hover img{opacity:1;transform:scale(1.02)}
-.video .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(12,23,38,.78);border:2px solid var(--hi);display:grid;place-items:center}
+.video .play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(12,23,38,.78);border:2px solid var(--hi);display:grid;place-items:center}
 .video .play::after{content:"";border-left:18px solid var(--hi);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.still{width:100%;border-radius:6px;border:1px solid var(--line);display:block}
-.ytl{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--ac)}.ytl:hover{text-decoration:underline}
-ul.pts{margin:14px 0 0;padding-left:18px;font-size:15px}
-ul.pts li{margin:4px 0}
+.still{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line);display:block}
+.ytl{display:inline-block;margin-top:8px;font-size:13px;color:var(--ac)}.ytl:hover{text-decoration:underline}
+ul.pts{margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.6}
+ul.pts li{margin:3px 0}
 .docs{margin-top:14px;font-size:13.5px;color:var(--mut)}
 .docs div{padding:3px 0}.docs b{color:var(--ink);font-weight:500;margin-right:6px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--acbg);color:var(--ac);font-weight:500}
 .more{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:15px;font-weight:700;color:var(--hi);border-bottom:1px solid transparent}
 .more:hover{color:var(--ac);border-color:var(--ac)}
 .more::after{content:"→";transition:transform .2s}.more:hover::after{transform:translateX(4px)}
-.acts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}
-.acts .more{margin-top:0;background:none;border:0;border-bottom:1px solid transparent;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--hi);cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:auto;padding-top:14px}
+.acts .more{margin-top:0;background:none;border:0;border-bottom:1px solid transparent;padding:0;font:inherit;font-size:14px;font-weight:700;color:var(--hi);cursor:pointer}
 .acts .more[aria-expanded=true]{color:var(--ac)}
 .acts .more.toggle::after{content:"▾"}.acts .more.toggle[aria-expanded=true]::after{content:"▴";transform:none}
-.dpanel{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:14px}
+.dpanel{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:12px}
 .dpanel[hidden]{display:none}
-.dpanel:has(.doc:only-child){grid-template-columns:minmax(0,280px)}
-.doc{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg2);transition:border-color .2s,transform .2s}
+.dpanel:has(.doc:only-child){grid-template-columns:minmax(0,220px)}
+.doc{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg);transition:border-color .2s,transform .2s}
 .doc:hover{border-color:var(--ac);transform:translateY(-2px)}
 .doc img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.doc div{padding:10px 12px 12px;font-size:13.5px;line-height:1.45;color:var(--hi);font-weight:500}
+.doc div{padding:8px 10px 10px;font-size:13px;line-height:1.45;color:var(--hi);font-weight:500}
 .doc small{display:block;margin-top:4px;color:var(--mut);font-weight:400;font-size:12px;overflow-wrap:anywhere;word-break:break-all}
 .code{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .code figure{margin:0}.code img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
@@ -89,7 +91,8 @@ footer{font-size:13px;color:var(--mut)}
  main{padding-top:48px}.h{display:block;position:sticky;top:0;z-index:2;margin:0 -20px 20px;padding:14px 20px;background:rgba(12,23,38,.9);backdrop-filter:blur(6px);font-size:13px;font-weight:700;color:var(--hi)}
  .sec{display:none}
 }
-@media(max-width:600px){h1{font-size:38px}.proj{grid-template-columns:1fr;gap:6px;padding:24px 16px;margin:0 -16px}.proj+.proj::before{left:16px;right:16px}.code{grid-template-columns:1fr}}
+@media(min-width:901px) and (max-width:1060px){.cards{grid-template-columns:1fr}}
+@media(max-width:640px){h1{font-size:38px}.cards{grid-template-columns:1fr}.code{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -123,22 +126,40 @@ footer{font-size:13px;color:var(--mut)}
    <div class="h">소개</div>
    <p>모작 네 편을 만들며 <b>지역별 전투 능력 해금, 무기 교체, 턴제 전투, 던전 생태계</b> 같은 규칙을 기획하고, C++과 DirectX로 직접 구현해 의도대로 동작하는지 확인했습니다.</p>
    <p>4인 팀에서는 팀장으로 무기 전투 시스템과 EventBus를 맡았고, 6인 팀에서는 콘텐츠 공동 기획과 VFX를 전담했습니다. 기획서는 규칙 · 데이터 · 상태로 나눠 쓰고, 원작에서 가져온 규칙과 직접 설계한 부분을 구분해 적습니다.</p>
-   <p>최근에는 <b>로스트아크 낙원: 지옥</b>을 역기획하며 보상 구조를 확률로 계산하고 개선안을 제안했습니다. 영상으로 결과를 먼저 보시고, 각 프로젝트의 <b>기획서 보기</b>에서 기획서 PDF를, <b>코드 · 기술 스택 보기</b>에서 Notion 정리를 보실 수 있습니다.</p>
+   <p>최근에는 <b>던전앤파이터 PC 결투장</b>을 컨텐츠 · 시스템 · 전투 밸런스 기획서 3편으로 역기획했고, <b>로스트아크 낙원: 지옥</b>에서는 보상 구조를 확률로 계산하고 개선안을 제안했습니다. 영상으로 결과를 먼저 보시고, 각 프로젝트의 <b>기획서 보기</b>에서 기획서 PDF를, <b>코드 · 기술 스택 보기</b>에서 Notion 정리를 보실 수 있습니다.</p>
   </section>
 
   <section id="projects">
    <h2 class="sec">개발 프로젝트</h2><div class="h">개발 프로젝트</div>
-   <div id="plist"></div>
+   <div id="plist" class="cards"></div>
   </section>
 
   <section id="reverse">
    <h2 class="sec">역기획 · AI</h2><div class="h">역기획 · AI</div>
+   <div class="cards">
    <article class="proj">
-    <div class="when">2026.11<small>개인</small></div>
-    <div>
+    <img class="still" src="assets/dnf.jpg" alt="던전앤파이터 결투장 지역 화면 (실제 게임 화면)" loading="lazy">
+    <div class="body">
+     <div class="when">2026.11<small>개인</small></div>
+     <h3>던전앤파이터 PC 결투장 역기획<span>액션 RPG · 실시간 PvP 대전</span></h3>
+     <p class="meta">분석 · 규칙 정리 · 문서 작성 전체 · Claude 활용</p>
+     <ul class="pts">
+      <li>모드 · 미션 · 랭크 · 보상 경제를 컨텐츠로 재구성하고 승률별 기대 경기 수 산출 (승률 40%: 일일 17.5경기)</li>
+      <li>화면 8종 · 이벤트 · 데이터 · 예외를 시스템 규칙으로 정리 (결과 재확정 차단 · 미션 단위 중복 반영 방지)</li>
+      <li>전투 규칙 33개를 상태 전이 · 판정 순서 · QA로 정리하고, 콤보 보정 5종의 주도권 구조 분석</li>
+      <li>개선안: 패배 진행 미션 (승률 40% 기준 일일 17.5 → 8.0경기) · Replay Takeover (리플레이 장면 연습 연계)</li>
+     </ul>
+     <div class="tags"><span>역기획</span><span>시스템 설계</span><span>전투 밸런스</span></div>
+     <div class="acts"><button class="more toggle" type="button" aria-expanded="false" aria-controls="d-dnf">기획서 보기 (3종)</button></div>
+     <div class="dpanel" id="d-dnf" hidden></div>
+    </div>
+   </article>
+   <article class="proj">
+    <img class="still" src="assets/lostark.jpg" alt="로스트아크 낙원 지옥 61층 전투 장면 (실제 게임 화면)" loading="lazy">
+    <div class="body">
+     <div class="when">2026.11<small>개인</small></div>
      <h3>로스트아크 낙원: 지옥 역기획<span>MMORPG · 시즌 보상 콘텐츠</span></h3>
      <p class="meta">분석 · 계산 · 문서 작성 전체 · Claude 활용</p>
-     <img class="still" src="assets/lostark.jpg" alt="로스트아크 낙원 지옥 61층 전투 장면 (실제 게임 화면)" loading="lazy">
      <ul class="pts">
       <li>강하 1회를 12단계 · 15개 테이블로 재구성</li>
       <li>실제 화면 25장과 플레이어 확인으로 규칙 확정</li>
@@ -151,15 +172,16 @@ footer{font-size:13px;color:var(--mut)}
     </div>
    </article>
    <article class="proj">
-    <div class="when">사이드<small>개인</small></div>
-    <div>
+    <img class="still" src="assets/nikkedeck.jpg" alt="NIKKE DECK 웹사이트 화면" loading="lazy">
+    <div class="body">
+     <div class="when">사이드<small>개인</small></div>
      <h3>NIKKE DECK<span>스테이지별 편성 정보 플랫폼</span></h3>
      <p class="meta">정보 · 화면 구조 기획 · 웹 구현은 Claude를 개발 보조로 활용</p>
-     <img class="still" src="assets/nikkedeck.jpg" alt="NIKKE DECK 웹사이트 화면" loading="lazy">
      <div class="tags"><span>정보 구조</span><span>웹</span><span>Claude</span></div>
-     <a class="more" href="https://nikkedeck.netlify.app/" target="_blank" rel="noopener">사이트 열기</a>
+     <div class="acts"><a class="more" href="https://nikkedeck.netlify.app/" target="_blank" rel="noopener">사이트 열기</a></div>
     </div>
    </article>
+   </div>
   </section>
 
   <section id="evidence">
@@ -201,17 +223,17 @@ const P = [
    pts:["원작의 이동 · 포식 · 번식 · 사망 규칙 분석","포식 · 사망 시 개체 ↔ 타일 양분 이동 (총량 보존)","하드모드 마분 발생과 마분 계열 몬스터 등장","방문 횟수 기반 용사 탐색 · 귀환 AI 구현"],
    docs:[["hero","용사주제에건방지다_양분생태계및용사AI_시스템기획서","양분 생태계 · 용사 AI",49]], tags:["WinAPI","C++"] }
 ];
-const docCard = d => `<a class="doc" href="docs/${encodeURIComponent(d[1])}.pdf" target="_blank" rel="noopener"><img src="assets/docs/${d[0]}.jpg" alt="${d[2]} 표지" loading="lazy"><div>${d[2]}<small>${d[3]}쪽 · ${d[1]}.pdf ↗</small></div></a>`;
+const docCard = d => `<a class="doc" href="docs/${d[0]}.pdf" target="_blank" rel="noopener"><img src="assets/docs/${d[0]}.jpg" alt="${d[2]} 표지" loading="lazy"><div>${d[2]}<small>${d[3]}쪽 · ${d[1]}.pdf ↗</small></div></a>`;
 const nl = id => NOTION[id] || NOTION_MAIN;
 document.getElementById("plist").innerHTML = P.map(p => `
  <article class="proj">
-  <div class="when">${p.when}</div>
-  <div>
+  <button class="video" type="button" data-yt="${p.yt}" aria-label="${p.title} 플레이 영상 재생">
+   <img src="${p.img}" alt="${p.title} 플레이 화면" loading="lazy"><span class="play"></span>
+  </button>
+  <div class="body">
+   <div class="when">${p.when}</div>
    <h3>${p.title}<span>${p.genre}</span></h3>
    <p class="meta">${p.meta}</p>
-   <button class="video" type="button" data-yt="${p.yt}" aria-label="${p.title} 플레이 영상 재생">
-    <img src="${p.img}" alt="${p.title} 플레이 화면" loading="lazy"><span class="play"></span>
-   </button>
    <a class="ytl" href="https://www.youtube.com/watch?v=${p.yt}" target="_blank" rel="noopener">YouTube에서 전체 영상 보기 ↗</a>
    <ul class="pts">${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul>
    <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
@@ -223,6 +245,7 @@ document.getElementById("plist").innerHTML = P.map(p => `
   </div>
  </article>`).join("");
 
+document.getElementById("d-dnf").innerHTML = [["dnf-content","DNF_결투장_01_컨텐츠기획서","결투장 컨텐츠 기획서",76],["dnf-system","DNF_결투장_02_시스템기획서","결투장 시스템 기획서",98],["dnf-battle","DNF_결투장_03_전투규칙밸런스기획서","전투 규칙 · 밸런스 기획서",142]].map(docCard).join("");
 document.getElementById("d-lostark").innerHTML = docCard(["lostark","LostArk_낙원지옥_역기획서","로스트아크 낙원: 지옥 역기획서",81]);
 document.addEventListener("click", e => {
  const t = e.target.closest(".toggle"); if (!t) return;
