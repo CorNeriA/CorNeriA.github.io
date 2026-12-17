@@ -1,0 +1,72 @@
+{
+  "name": "최정우",
+  "name_en": "Game Designer",
+  "site_title": "GAME DESIGN PORTFOLIO",
+  "tagline": "게임의 재미를 설계하고, 직접 구현하며 검증하는 기획자",
+  "role": "컨텐츠 · 시스템 · 밸런스",
+  "intro": "플레이어가 게임을 즐길 이유를 설계합니다.",
+  "photo": "",
+  "links": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/CorNeriA?tab=repositories",
+      "external": true
+    },
+    {
+      "id": "resume",
+      "label": "이력서",
+      "url": "",
+      "external": true
+    },
+    {
+      "id": "portfolio",
+      "label": "종합 포트폴리오 PDF",
+      "url": "docs/게임기획_프로젝트종합포트폴리오.pdf",
+      "external": true,
+      "check": true
+    },
+    {
+      "id": "notion",
+      "label": "Notion 상세",
+      "url": "https://app.notion.com/p/d566a580079e8277b50b01a57750c89b",
+      "external": true
+    }
+  ],
+  "email": "jwroyroy1@naver.com",
+  "about": [
+    "안녕하세요. 게임의 재미를 설계하고 직접 구현하며 검증하는 기획자 최정우입니다.",
+    "로봇공학을 전공하고 게임 기획에 입문한 뒤, 기획한 내용을 직접 구현하고자 게임 개발을 공부했습니다. WinAPI와 DirectX9·11 기반의 프로젝트 4종을 진행하며 컨텐츠 기획, 전투 시스템 설계, 자체 엔진 개발, 팀장 및 협업 경험을 쌓았습니다.",
+    "복잡한 게임의 규칙을 구조화하고, 기획 의도를 실제 구현에 필요한 데이터와 규칙으로 구체화하는 데 강점이 있습니다. 현재는 컨텐츠·시스템·전투 밸런스 역기획과 수치 분석, 시뮬레이션을 통해 기획 역량을 넓혀가고 있습니다.",
+    "플레이어가 꾸준히 게임을 즐길 이유를 고민하고 설계하는 기획자가 되고 싶습니다."
+  ],
+  "stack": [
+    {
+      "group": "언어",
+      "items": [
+        "C++",
+        "HLSL",
+        "Json"
+      ]
+    },
+    {
+      "group": "엔진 · API",
+      "items": [
+        "DirectX 11",
+        "DirectX 9",
+        "WinAPI"
+      ]
+    },
+    {
+      "group": "도구",
+      "items": [
+        "Visual Studio",
+        "ImGui",
+        "Git / GitHub",
+        "Notion",
+        "PowerPoint",
+        "Claude"
+      ]
+    }
+  ]
+}

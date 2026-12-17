@@ -1,0 +1,170 @@
+[
+  {
+    "id": "dnf-arena",
+    "title": "던전앤파이터 PC 결투장 역기획",
+    "short_title": "던전앤파이터 결투장 역기획",
+    "game": "던전앤파이터",
+    "type": "역기획서 · 3편",
+    "target": "던전앤파이터 PC 결투장",
+    "genre": "액션 RPG · 실시간 PvP 대전",
+    "period": "2026.11",
+    "team": "개인",
+    "role": "분석 · 규칙 정리 · 문서 작성 전체 · Claude 활용",
+    "summary": "모드 · 미션 · 랭크 · 보상, 화면 · 데이터 · 예외, 전투 규칙 · 밸런스를 3편의 기획서로 정리했습니다.",
+    "purpose": [],
+    "structure": [],
+    "thumbnail": "assets/dnf.jpg",
+    "tags": [
+      "역기획",
+      "시스템 설계",
+      "전투 밸런스"
+    ],
+    "highlights": [
+      "모드 · 미션 · 랭크 · 보상 경제를 컨텐츠로 재구성하고 승률별 기대 경기 수 산출 (승률 40%: 일일 17.5경기)",
+      "화면 8종 · 이벤트 · 데이터 · 예외를 시스템 규칙으로 정리 (결과 재확정 차단 · 미션 단위 중복 반영 방지)",
+      "전투 규칙 33개를 상태 전이 · 판정 순서 · QA로 정리하고, 콤보 보정 5종의 주도권 구조 분석",
+      "개선안: 패배 진행 미션 (승률 40% 기준 일일 17.5 → 8.0경기) · Replay Takeover (리플레이 장면 연습 연계)"
+    ],
+    "docs": [
+      {
+        "id": "dnf-content",
+        "file": "docs/dnf-content.pdf",
+        "cover": "assets/docs/dnf-content.jpg",
+        "title": "결투장 컨텐츠 기획서",
+        "kind": "컨텐츠 기획",
+        "focus": "모드 · 미션 · 랭크 · 보상 구조",
+        "name": "DNF_결투장_01_컨텐츠기획서",
+        "pages": 76
+      },
+      {
+        "id": "dnf-system",
+        "file": "docs/dnf-system.pdf",
+        "cover": "assets/docs/dnf-system.jpg",
+        "title": "결투장 시스템 기획서",
+        "kind": "시스템 기획",
+        "focus": "화면 · 이벤트 · 데이터 · 예외 처리",
+        "name": "DNF_결투장_02_시스템기획서",
+        "pages": 98
+      },
+      {
+        "id": "dnf-battle",
+        "file": "docs/dnf-battle.pdf",
+        "cover": "assets/docs/dnf-battle.jpg",
+        "title": "전투 규칙 · 밸런스 기획서",
+        "kind": "전투 · 밸런스 기획",
+        "focus": "전투 규칙 33개 · 콤보 보정 · 패치 분석",
+        "name": "DNF_결투장_03_전투규칙밸런스기획서",
+        "pages": 142
+      }
+    ],
+    "created": "2026-11",
+    "updated": "2026-11",
+    "featured": true,
+    "featured_order": 2,
+    "public": true,
+    "order": 1,
+    "doc_prefix": "던전앤파이터"
+  },
+  {
+    "id": "maple-custom-illust",
+    "title": "메이플스토리 커스텀 일러스트 역기획",
+    "short_title": "메이플스토리 커스텀 일러스트",
+    "game": "메이플스토리",
+    "type": "역기획서 · 2편",
+    "target": "메이플스토리 커스텀 일러스트",
+    "genre": "MMORPG · 코디 · 일러스트 컨텐츠",
+    "period": "2026.12",
+    "team": "개인",
+    "role": "역기획 · 개선안 기획 · 문서 작성 전체",
+    "summary": "커스텀 일러스트의 규칙과 이용 흐름을 역기획하고, 구매 전 코디 미리보기와 스타일북 개선안을 컨텐츠 · 시스템 기획서로 정리했습니다.",
+    "purpose": [],
+    "structure": [],
+    "thumbnail": "assets/docs/maple-content.jpg",
+    "tags": [
+      "역기획",
+      "컨텐츠 기획",
+      "시스템 설계"
+    ],
+    "highlights": [
+      "성장 루프와 코디 루프를 나누고, 코디 행동이 인게임에서 끊기는 지점을 이용 상황 4가지로 정리",
+      "개선안 ① 코디 미리보기: 미보유 파츠 조합의 일러스트를 구매 전에 확인 (가상 착장 · 견적 · 의뢰 · 결과 72시간 · 최대 4개)",
+      "개선안 ② 스타일북 · 금주의 추천: 정식 일러스트와 생성 당시 착장을 게시 · 추천 · 불러오기, 월드별 주간 상위 3개에 배지",
+      "시스템 기획서: 정상 흐름 · 예외 · 상태 전이 · 데이터 · API · QA · 롤백까지 구현 전제 정리"
+    ],
+    "docs": [
+      {
+        "id": "maple-content",
+        "file": "docs/maple-content.pdf",
+        "cover": "assets/docs/maple-content.jpg",
+        "title": "커스텀 일러스트 컨텐츠 역기획서",
+        "kind": "컨텐츠 기획",
+        "focus": "코디 루프 · 코디 미리보기 · 스타일북",
+        "name": "01_메이플스토리_커스텀일러스트_컨텐츠_역기획서",
+        "pages": 80
+      },
+      {
+        "id": "maple-system",
+        "file": "docs/maple-system.pdf",
+        "cover": "assets/docs/maple-system.jpg",
+        "title": "커스텀 일러스트 시스템 기획서",
+        "kind": "시스템 기획",
+        "focus": "상태 전이 · 예외 · 데이터 · API · QA",
+        "name": "02_메이플스토리_커스텀일러스트_시스템_기획서",
+        "pages": 55
+      }
+    ],
+    "created": "2026-12",
+    "updated": "2026-12",
+    "featured": false,
+    "featured_order": 0,
+    "public": true,
+    "order": 2,
+    "doc_prefix": "메이플스토리"
+  },
+  {
+    "id": "lostark",
+    "title": "로스트아크 낙원: 지옥 역기획",
+    "short_title": "로스트아크 낙원: 지옥",
+    "game": "로스트아크",
+    "type": "역기획서",
+    "target": "로스트아크 낙원: 지옥 (시즌 보상 컨텐츠)",
+    "genre": "MMORPG · 시즌 보상 컨텐츠",
+    "period": "2026.11",
+    "team": "개인",
+    "role": "분석 · 계산 · 문서 작성 전체 · Claude 활용",
+    "summary": "강하 1회를 12단계 · 15개 테이블로 재구성하고, 보상 구조를 확률로 계산해 개선안을 제안했습니다.",
+    "purpose": [],
+    "structure": [],
+    "thumbnail": "assets/lostark.jpg",
+    "tags": [
+      "역기획",
+      "확률 계산",
+      "보상 설계"
+    ],
+    "highlights": [
+      "강하 1회를 12단계 · 15개 테이블로 재구성",
+      "실제 화면 25장과 플레이어 확인으로 규칙 확정",
+      "열쇠 등급별 도달 층 · 성장 기간을 확률 계산으로 산출 (무기 1단계: 1위 18.3주 · 하위 41.6주)",
+      "개선안 A: 중앙 강하의 확률 · 비용 공개 / B: 1640 구간 최소 수급 보장으로 최저 충당률 1.7% → 17.5%"
+    ],
+    "docs": [
+      {
+        "id": "lostark",
+        "file": "docs/lostark.pdf",
+        "cover": "assets/docs/lostark.jpg",
+        "title": "로스트아크 낙원: 지옥 역기획서",
+        "kind": "보상 구조 분석",
+        "focus": "강하 · 보상 · 성장 구조 및 밸런스",
+        "name": "LostArk_낙원지옥_역기획서",
+        "pages": 81
+      }
+    ],
+    "created": "2026-11",
+    "updated": "2026-11",
+    "featured": true,
+    "featured_order": 3,
+    "public": true,
+    "order": 3,
+    "doc_prefix": ""
+  }
+]

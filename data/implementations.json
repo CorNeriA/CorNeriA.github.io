@@ -1,0 +1,61 @@
+[
+  {
+    "id": "effecttool",
+    "title": "EffectTool",
+    "project": "dna",
+    "image": "assets/code1.jpg",
+    "image_alt": "EffectTool 실행 화면과 Shape 목록 코드",
+    "caption": "실행 화면 + 핵심 코드 · Duet Night Abyss",
+    "purpose": "지역 · 무기별 VFX를 직접 만들고 조정하기 위한 이펙트 제작 툴",
+    "summary": "VFX 기획을 실제 이펙트로 만들기 위해 EffectTool과 WBOIT · GPU 파티클을 직접 구현했습니다.",
+    "tech": ["C++", "DirectX 11", "HLSL"],
+    "structure": [],
+    "code": "",
+    "problems": [],
+    "results": [],
+    "link": "",
+    "order": 1,
+    "public": true
+  },
+  {
+    "id": "weapon-dial",
+    "title": "무기 교체 다이얼",
+    "project": "wizordum",
+    "image": "assets/dial.jpg",
+    "image_alt": "Wizordum 무기 교체 다이얼 화면",
+    "caption": "Tab → 표시 → 선택 → 장착 · Wizordum",
+    "purpose": "Tab 입력으로 다이얼을 띄우고, 선택한 무기를 장착하는 무기 교체 흐름",
+    "summary": "무기 상태 15종 · 플레이어 무기 5종을 다루는 무기 시스템의 교체 UI 흐름을 구현했습니다.",
+    "tech": ["C++", "DirectX 9"],
+    "structure": ["Tab → 다이얼 표시 → 무기 선택 → 장착"],
+    "code": "",
+    "problems": [],
+    "results": [],
+    "link": "",
+    "order": 2,
+    "public": true
+  },
+  {
+    "id": "turnbase",
+    "title": "TurnBase",
+    "project": "p3r",
+    "image": "assets/code3.jpg",
+    "image_alt": "TurnBase 턴 판정 코드",
+    "caption": "턴 판정 · 재행동권 코드 · Persona 3 Reload",
+    "purpose": "턴제 전투에서 다음 행동자를 정하고, 재행동권을 처리하는 턴 판정",
+    "summary": "속도 기준으로 다음 행동자를 정하고, 재행동권을 주는 턴 판정 구조를 구현했습니다.",
+    "tech": ["C++", "DirectX 11"],
+    "structure": [
+      "라운드 안에서 아직 행동하지 않은 생존자 중 속도가 가장 높은 1명이 행동",
+      "속도가 같으면 파티원을 먼저 선택",
+      "쓰러진 캐릭터는 즉시 행동 후보에서 제외",
+      "재행동권(GrantExtraAction)으로 같은 캐릭터가 한 번 더 행동"
+    ],
+    "code": "",
+    "problems": [],
+    "results": [],
+    "link": "",
+    "order": 3,
+    "public": true
+  }
+]

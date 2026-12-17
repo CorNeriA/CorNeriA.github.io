@@ -1,0 +1,143 @@
+[
+  {
+    "id": "2026-12-maple",
+    "date": "2026-12",
+    "type": "신규 기획서 작성",
+    "title": "메이플스토리 커스텀 일러스트 역기획서 2편",
+    "summary": "컨텐츠 역기획서(80쪽)와 시스템 기획서(55쪽)를 작성했습니다.",
+    "purpose": "",
+    "content": [],
+    "insight": [],
+    "photos": [],
+    "link": {
+      "type": "document",
+      "id": "maple-custom-illust"
+    },
+    "public": true
+  },
+  {
+    "id": "2026-12-p3r-balance",
+    "date": "2026-12",
+    "type": "신규 기획서 작성",
+    "title": "Persona 3 Reload 전투 밸런스 기획서",
+    "summary": "모작의 전투 수치를 진단하고, 시뮬레이션으로 검증한 밸런스 설계안을 정리했습니다. (26쪽)",
+    "purpose": "",
+    "content": [],
+    "insight": [],
+    "photos": [],
+    "link": {
+      "type": "project",
+      "id": "p3r"
+    },
+    "public": true
+  },
+  {
+    "id": "2026-11-dnf",
+    "date": "2026-11",
+    "type": "신규 기획서 작성",
+    "title": "던전앤파이터 PC 결투장 역기획서 3편",
+    "summary": "컨텐츠 · 시스템 · 전투 규칙 및 밸런스 기획서 3편을 작성했습니다.",
+    "purpose": "",
+    "content": [],
+    "insight": [],
+    "photos": [],
+    "link": {
+      "type": "document",
+      "id": "dnf-arena"
+    },
+    "public": true
+  },
+  {
+    "id": "2026-11-lostark",
+    "date": "2026-11",
+    "type": "신규 기획서 작성",
+    "title": "로스트아크 낙원: 지옥 역기획서",
+    "summary": "강하 · 보상 · 성장 구조를 확률로 계산하고 개선안을 제안했습니다.",
+    "purpose": "",
+    "content": [],
+    "insight": [],
+    "photos": [],
+    "link": {
+      "type": "document",
+      "id": "lostark"
+    },
+    "public": true
+  },
+  {
+    "id": "2026-11-academy",
+    "date": "2026-11",
+    "type": "개발 회고 및 학습 기록",
+    "title": "쥬신 게임 아카데미 교육 과정",
+    "summary": "교육 과정 기간: 2025.03 ~ 2026.11",
+    "purpose": "",
+    "content": [],
+    "insight": [],
+    "photos": [],
+    "link": null,
+    "public": true
+  },
+  {
+    "id": "2026-04-dna",
+    "date": "2026-04",
+    "type": "개발 프로젝트 진행",
+    "title": "Duet Night Abyss 모작 완료",
+    "summary": "6인 팀 · 컨텐츠 공동 기획 · VFX 전담 (2026.01 ~ 2026.04)",
+    "purpose": "",
+    "content": [],
+    "insight": [],
+    "photos": [],
+    "link": {
+      "type": "project",
+      "id": "dna"
+    },
+    "public": true
+  },
+  {
+    "id": "2026-01-p3r",
+    "date": "2026-01",
+    "type": "개발 프로젝트 진행",
+    "title": "Persona 3 Reload 모작 완료",
+    "summary": "개인 · 기획 · 구현 전체 (2025.09 ~ 2026.01)",
+    "purpose": "",
+    "content": [],
+    "insight": [],
+    "photos": [],
+    "link": {
+      "type": "project",
+      "id": "p3r"
+    },
+    "public": true
+  },
+  {
+    "id": "2025-09-wizordum",
+    "date": "2025-09",
+    "type": "개발 프로젝트 진행",
+    "title": "Wizordum 모작 완료",
+    "summary": "4인 팀 · 팀장 · 무기 · 카메라 · 아이템 프레임워크 (2025.07 ~ 2025.09)",
+    "purpose": "",
+    "content": [],
+    "insight": [],
+    "photos": [],
+    "link": {
+      "type": "project",
+      "id": "wizordum"
+    },
+    "public": true
+  },
+  {
+    "id": "2025-07-hero",
+    "date": "2025-07",
+    "type": "개발 프로젝트 진행",
+    "title": "용사 주제에 건방지다 모작 완료",
+    "summary": "개인 · 기획 · 구현 전체 (약 2주)",
+    "purpose": "",
+    "content": [],
+    "insight": [],
+    "photos": [],
+    "link": {
+      "type": "project",
+      "id": "hero"
+    },
+    "public": true
+  }
+]
