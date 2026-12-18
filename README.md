@@ -107,3 +107,8 @@ python -m http.server 8000
 ## 예전 주소
 - `index.html#projects` · `#reverse` · `#evidence` · `#about` 은 새 메인의 같은 영역으로 이동합니다.
 - `docs/*.pdf`, `assets/*` 의 경로는 바뀌지 않았습니다.
+
+## 이력 탭 (data/resume.json)
+- 상단 메뉴 `이력` → `list.html?c=resume`
+- basic / education / training / license / military / activities / self_study / games / games_more 항목을 고치면 이력 페이지에 바로 반영됩니다.
+- 전화번호 · 주소 · 생년월일은 공개 사이트이므로 넣지 않습니다.

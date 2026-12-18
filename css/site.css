@@ -246,6 +246,22 @@ h1,h2,h3,h4,p{margin:0}
 footer.foot{border-top:1px solid var(--line);background:#fff}
 footer.foot .in{padding:16px 20px;font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 16px}
 
+/* ---------- 이력 ---------- */
+.cv{list-style:none;margin:0;padding:0}
+.cv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:9px 2px;border-top:1px solid #EBEEF2}
+.cv li:first-child{border-top:0;padding-top:2px}
+.cv-t{font-size:14.5px;font-weight:700}
+.cv-p{font-size:13px;color:var(--ac2);font-weight:600;white-space:nowrap}
+.cv-n{grid-column:1/-1;font-size:13px;color:var(--sub)}
+.plain{margin:0;padding-left:18px;font-size:13.5px;color:var(--sub)}
+.plain li{margin:3px 0}
+.tbl-wrap{overflow-x:auto}
+.gt{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.gt th,.gt td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.gt thead th{background:#EEF2F7;font-weight:700;font-size:13px;color:var(--ink)}
+.gt tbody th{background:#F7F9FB;font-weight:700;white-space:nowrap}
+.gt td{color:var(--sub)}
+
 /* ---------- 반응형 ---------- */
 /* 노트북 · 태블릿: 우측 영역을 중앙 아래로 */
 @media (max-width:1180px){
@@ -261,6 +277,8 @@ footer.foot .in{padding:16px 20px;font-size:12.5px;color:var(--mut);display:flex
 }
 /* 모바일: 한 줄, 좌측 메뉴는 접이식 */
 @media (max-width:760px){
+ .cv li{grid-template-columns:1fr}
+ .cv-p{white-space:normal}
  .masthead .in{padding-top:14px;padding-bottom:12px}
  .brand{font-size:20px}
  .tagline{font-size:13px;width:100%}

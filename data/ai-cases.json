@@ -1,9 +1,43 @@
 [
   {
+    "id": "ai-portfolio-site",
+    "title": "포트폴리오 사이트 구축 · 자동 갱신",
+    "category": "AI 활용 개발 사례",
+    "related": [],
+    "thumbnail": "",
+    "purpose": "지금 보고 있는 이 사이트의 화면 구조와 코드를 Claude와 함께 만들었습니다. 정보 구조(무엇을 어떤 순서로 보여 줄지)와 들어가는 내용은 직접 정했습니다.",
+    "usage": [
+      "작업물 · 기획서 · 활동 · 이력을 data 폴더의 JSON 파일로 분리하고, 화면은 그 데이터를 읽어 그리도록 구성",
+      "JSON에 작업물이나 활동을 한 줄 추가하면 메인 · 목록 · 상세 페이지와 좌측 메뉴가 자동으로 갱신되고, 활동은 날짜순으로 자동 정렬",
+      "기획서를 새로 쓰거나 고치면 PDF와 표지만 바꿔 바로 반영 — 사이트를 손으로 다시 만들 필요 없음"
+    ],
+    "review": [
+      "사이트에 적은 수치 · 기간 · 쪽수는 모두 이력서 · 기획서 원본과 대조해 확인된 것만 사용",
+      "모든 링크 · PDF · 영상이 열리는지, PC · 태블릿 · 모바일 화면에서 깨지지 않는지 직접 확인",
+      "README에 데이터 수정 방법을 정리해, 사이트 코드를 몰라도 내용만 고치면 갱신되도록 함"
+    ],
+    "tags": [
+      "Claude",
+      "JSON 데이터",
+      "자동 갱신"
+    ],
+    "order": 0,
+    "public": true
+  },
+  {
     "id": "ai-reverse-docs",
     "title": "역기획서 작성 보조",
     "category": "AI 기반 기획서 작성",
-    "related": [{ "type": "document", "id": "dnf-arena" }, { "type": "document", "id": "lostark" }],
+    "related": [
+      {
+        "type": "document",
+        "id": "dnf-arena"
+      },
+      {
+        "type": "document",
+        "id": "lostark"
+      }
+    ],
     "thumbnail": "assets/lostark-docs.jpg",
     "purpose": "분석 결과를 규칙 · 데이터 · 예외로 나눠 문서 구조로 정리하는 작업에 Claude를 활용했습니다.",
     "usage": [
@@ -15,7 +49,11 @@
       "확인되지 않은 값은 추정하지 않고 '미확인'으로 표기",
       "AI가 만든 표현 중 근거 없는 단정 · 검증 문구를 직접 걷어내고 용어를 통일"
     ],
-    "tags": ["Claude", "역기획", "문서 검수"],
+    "tags": [
+      "Claude",
+      "역기획",
+      "문서 검수"
+    ],
     "order": 1,
     "public": true
   },
@@ -23,7 +61,12 @@
     "id": "ai-p3r-balance",
     "title": "전투 밸런스 시뮬레이션",
     "category": "AI 활용 개발 사례",
-    "related": [{ "type": "project", "id": "p3r" }],
+    "related": [
+      {
+        "type": "project",
+        "id": "p3r"
+      }
+    ],
     "thumbnail": "assets/docs/p3r-balance.jpg",
     "purpose": "Persona 3 Reload 모작의 전투 수치를 검증하기 위해, 코드의 턴 규칙을 옮긴 시뮬레이터를 Claude와 함께 작성했습니다.",
     "usage": [
@@ -35,7 +78,11 @@
       "1차안 → 5차안 조정 과정을 실제 시뮬레이션 값으로 기록",
       "새로 정한 수치는 '설계안'으로 표시해 구현된 값과 구분"
     ],
-    "tags": ["Claude", "시뮬레이션", "밸런스"],
+    "tags": [
+      "Claude",
+      "시뮬레이션",
+      "밸런스"
+    ],
     "order": 2,
     "public": true
   },
@@ -46,9 +93,15 @@
     "related": [],
     "thumbnail": "assets/nikkedeck.jpg",
     "purpose": "스테이지별 편성 정보 플랫폼. 정보 · 화면 구조는 직접 기획하고, 웹 구현은 Claude를 개발 보조로 활용했습니다.",
-    "usage": ["웹 화면 구현 보조"],
+    "usage": [
+      "웹 화면 구현 보조"
+    ],
     "review": [],
-    "tags": ["정보 구조", "웹", "Claude"],
+    "tags": [
+      "정보 구조",
+      "웹",
+      "Claude"
+    ],
     "link": "https://nikkedeck.netlify.app/",
     "link_label": "사이트 열기",
     "order": 3,

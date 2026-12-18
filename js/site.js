@@ -10,7 +10,8 @@ const FILES = {
   documents: 'data/documents.json',
   implementations: 'data/implementations.json',
   ai: 'data/ai-cases.json',
-  activities: 'data/activities.json'
+  activities: 'data/activities.json',
+  resume: 'data/resume.json'
 };
 
 const CATS = {
@@ -19,7 +20,8 @@ const CATS = {
   documents: { label: '역기획서', desc: '기존 게임을 분석하고 규칙과 개선안을 정리한 기획서입니다.', icon: 'doc' },
   implementations: { label: '기술 구현', desc: '기획한 내용을 실제로 구현한 기능입니다.', icon: 'code' },
   ai: { label: 'AI 활용', desc: 'AI를 어떤 목적으로 쓰고, 결과를 어떻게 직접 검수했는지 정리했습니다.', icon: 'spark' },
-  activities: { label: '활동 기록', desc: '기획서 작성, 프로젝트 진행, 학습 등 최근 활동입니다.', icon: 'cal' }
+  activities: { label: '활동 기록', desc: '기획서 작성, 프로젝트 진행, 학습 등 최근 활동입니다.', icon: 'cal' },
+  resume: { label: '이력', desc: '학력 · 교육 · 활동 · 게임 플레이 경험입니다.', icon: 'user' }
 };
 const TYPE_OF = { project: 'projects', document: 'documents', implementation: 'implementations', ai: 'ai', activity: 'activities' };
 
@@ -102,7 +104,7 @@ function leftHTML() {
   const P = D.profile;
   const links = P.links.filter(l => l.url).map(l => {
     const ic = l.id === 'github' ? 'github' : (l.id === 'notion' ? 'link' : 'doc');
-    return `<a href="${esc(l.url)}" target="_blank" rel="noopener" data-check="${l.check ? 1 : 0}">${svg(ic, ic !== 'doc' && ic !== 'link')}${esc(l.label)}<span class="ext">↗</span></a>`;
+    return `<a href="${esc(l.url)}"${l.external === false ? '' : ' target="_blank" rel="noopener"'} data-check="${l.check ? 1 : 0}">${svg(ic, ic !== 'doc' && ic !== 'link')}${esc(l.label)}${l.external === false ? '' : '<span class="ext">↗</span>'}</a>`;
   }).join('');
   const cur = location.pathname.split('/').pop() === 'detail.html' ? `${qs.get('t')}:${qs.get('id')}` : '';
   const item = (t, id, label, hash) => `<li${hash ? ' class="file"' : ''}><a href="${detailUrl(t, id, hash)}"${cur === `${t}:${id}` && !hash ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`;
@@ -288,7 +290,28 @@ function list() {
      <div class="filters" style="margin-top:12px"><a href="${listUrl('activities')}"${!ty ? ' aria-current="true"' : ''}>전체 ${D.activities.length}</a>${types.map(t => `<a href="${listUrl('activities', 'type=' + encodeURIComponent(t))}"${t === ty ? ' aria-current="true"' : ''}>${esc(t)} ${D.activities.filter(a => a.type === t).length}</a>`).join('')}</div>
      ${items.length ? `<ol class="tl big">${items.map(a => actItem(a, true)).join('')}</ol>` : '<p class="empty">해당 유형의 활동이 없습니다.</p>'}</section>`;
   }
+  else if (c === 'resume') body = resumeHTML(head);
   document.getElementById('main').innerHTML = body;
+}
+
+/* ---------- 이력 ---------- */
+function resumeHTML(head) {
+  const R = D.resume;
+  const items = (title, arr) => has(arr) ? `<section class="panel"><div class="ph"><h2>${esc(title)}</h2></div>
+    <ul class="cv">${arr.map(x => `<li><div class="cv-t">${esc(x.title)}</div>${x.period ? `<div class="cv-p">${esc(x.period)}</div>` : ''}${x.note ? `<div class="cv-n">${esc(x.note)}</div>` : ''}</li>`).join('')}</ul></section>` : '';
+  return `<section class="panel">${head}
+    <dl class="info" style="max-width:640px">${R.basic.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>
+   ${items('학력', R.education)}
+   ${items('교육 이수 · 부트캠프', R.training)}
+   ${items('자격증 · 병역', [...(R.license || []), ...(R.military || [])])}
+   ${items('대외 · 교내 활동', R.activities)}
+   ${has(R.self_study) ? `<section class="panel"><div class="ph"><h2>독학 (인강 · 도서)</h2></div><ul class="plain">${R.self_study.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+   <section class="panel" id="games"><div class="ph"><h2>게임 플레이 경험</h2><p>플레이 기록과 기획 작업의 연결</p></div>
+    <div class="tbl-wrap"><table class="gt"><thead><tr><th>게임</th><th>장르</th><th>플레이 기록</th><th>기획 작업과의 연결</th></tr></thead>
+    <tbody>${R.games.map(g => `<tr><th scope="row">${esc(g.game)}</th><td>${esc(g.genre)}</td><td>${esc(g.record)}</td><td>${esc(g.link)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="tbl-wrap" style="margin-top:12px"><table class="gt"><thead><tr><th>장르</th><th>게임 및 플레이 기록</th></tr></thead>
+    <tbody>${R.games_more.map(g => `<tr><th scope="row">${esc(g.genre)}</th><td>${esc(g.list)}</td></tr>`).join('')}</tbody></table></div>
+   </section>`;
 }
 
 const docCard = (d, kicker) => `<article class="dcard" id="${esc(d.id)}">

@@ -15,9 +15,9 @@
     },
     {
       "id": "resume",
-      "label": "이력서",
-      "url": "",
-      "external": true
+      "label": "이력",
+      "url": "list.html?c=resume",
+      "external": false
     },
     {
       "id": "portfolio",
@@ -54,18 +54,37 @@
       "items": [
         "DirectX 11",
         "DirectX 9",
-        "WinAPI"
+        "WinAPI",
+        "ImGui"
       ]
     },
     {
-      "group": "도구",
+      "group": "협업",
       "items": [
-        "Visual Studio",
-        "ImGui",
         "Git / GitHub",
+        "Jira",
+        "Slack",
         "Notion",
+        "Google Sheet"
+      ]
+    },
+    {
+      "group": "문서 · 제작",
+      "items": [
+        "Word",
+        "Excel",
         "PowerPoint",
-        "Claude"
+        "Photoshop",
+        "Clip Studio",
+        "Blender",
+        "Visual Studio"
+      ]
+    },
+    {
+      "group": "AI",
+      "items": [
+        "Claude",
+        "GPT"
       ]
     }
   ]
